@@ -1,0 +1,611 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Ventas</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--light-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)),
+                url('https://imagedelivery.net/xaKlCos5cTg_1RWzIu_h-A/c4f3adc6-d713-4462-e96b-be04eee22100/publicContain');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #2980b9;
+        }
+
+        /* Login Info Section */
+        .login-info {
+            background-color: white;
+            padding: 2rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .login-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 1rem;
+        }
+
+        .login-card {
+            background: var(--light-color);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .login-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 4rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success-color);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+            z-index: 1000;
+        }
+
+        /* Auth Section */
+        .auth-section {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-group .btn {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="{% static 'umsa.png' %}" alt="UMSA" style="height: 50px; width: 30px;">
+
+                    <div class="logo-text">Programación Web III</div>
+                </div>
+                <div class="nav-links">
+                    <a href="#login-info">Información</a>
+                    <a href="#features">Funcionalidades</a>
+                    {% if user.is_authenticated %}
+                    <a href="">{{ user.username }}</a>
+                    <a href="{% url 'custom_logout' %}">Cerrar Sesión</a>
+                    {% else %}
+                    <a href="/admin/login/?next=/">Iniciar Sesión</a>
+                    {% endif %}
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Sistema de Administración de Ventas (CRUD)</h1>
+            <p style="font-size: 16px; line-height: 1.4;">Sistema web desarrollado en Django para la gestión integral y
+                centralizada de ventas, clientes y tiendas,
+                implementando un sistema de accesos restringidos por roles de usuario que garantiza la seguridad e
+                integridad de la información mediante permisos diferenciados.</p>
+
+            <div class="auth-section">
+                {% if user.is_authenticated %}
+                <div style="margin-bottom: 1rem;">
+                    <h3>¡Bienvenido, {{ user.username }}!</h3>
+                    <p>Ya tienes acceso al sistema</p>
+                </div>
+                {% else %}
+                <p><strong>Debes iniciar sesión para acceder al sistema</strong></p>
+                <div class="btn-group">
+                    <a href="/admin/login/?next=/" class="btn">Iniciar Sesión</a>
+                    <a href="#login-info" class="btn btn-secondary">Ver Credenciales</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Info Section -->
+    <section class="login-info" id="login-info">
+        {% if user.is_authenticated %}
+        <div class="btn-group">
+            <a href="/Clientes/" class="btn">Gestión de Clientes</a>
+            <a href="/Tiendas/" class="btn">Gestión de Tiendas</a>
+            <a href="/Compras/" class="btn">Gestión de Compras</a>
+        </div>
+        <br>
+        {% endif %}
+        <div class="container">
+            <div class="section-title">
+                <h2>Información del Propietario</h2>
+                <p><strong>UNIVERSIDAD MAYOR DE SAN ANDRÉS</strong></p>
+            </div>
+            <div class="login-cards">
+                <div class="login-card">
+                    <h4>👨🏻‍💻 Propietario del Sistema</h4>
+                    <p><strong>Universitario:</strong> Franklin Cayllagua Mamani</p>
+                    <p><strong>Cedula de Identidad:</strong> 8358606 </p>
+                </div>
+                <div class="login-card">
+                    <h4>💻 Asignatura</h4>
+                    <p><strong>Materia:</strong> Programación Web III</p>
+                    <p><strong>Docente:</strong> Lic. Marcelo German Aruquipa Chambi</p>
+                </div>
+            </div>
+            {% if user.is_authenticated %}
+            <br>
+            <div class="btn-group">
+                <a href="{% url 'custom_logout' %}" class="btn btn-secondary">Cerrar Sesión</a>
+            </div>
+            {% else %}
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="/admin/login/?next=/" class="btn">Iniciar Sesión</a>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Funcionalidades Principales</h2>
+                <p>Módulos disponibles para usuarios autorizados</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Gestión de Clientes</h3>
+                    <p>Administre de manera eficiente la información de sus clientes, con acceso rápido a datos de
+                        contacto y historial.</p>
+                    {% if user.is_authenticated %}
+                    <a href="/Clientes/" class="btn"
+                        style="margin-top: 15px; padding: 8px 20px; font-size: 0.9rem;">Acceder</a>
+                    {% else %}
+                    <a href="/admin/login/?next=/" class="btn"
+                        style="margin-top: 15px; padding: 8px 20px; font-size: 0.9rem;">Inicie Sesión</a>
+                    {% endif %}
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏪</div>
+                    <h3>Control de Tiendas</h3>
+                    <p>Mantenga un registro completo de todas sus tiendas, con detalles de ubicación y datos operativos.
+                    </p>
+                    {% if user.is_authenticated %}
+                    <a href="/Tiendas/" class="btn"
+                        style="margin-top: 15px; padding: 8px 20px; font-size: 0.9rem;">Acceder</a>
+                    {% else %}
+                    <a href="/admin/login/?next=/" class="btn"
+                        style="margin-top: 15px; padding: 8px 20px; font-size: 0.9rem;">Inicie Sesión</a>
+                    {% endif %}
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛒</div>
+                    <h3>Registro de Compras</h3>
+                    <p>Registre y consulte todas las transacciones de compra realizadas por sus clientes en tiempo real.
+                    </p>
+                    {% if user.is_authenticated %}
+                    <a href="/Compras/" class="btn"
+                        style="margin-top: 15px; padding: 8px 20px; font-size: 0.9rem;">Acceder</a>
+                    {% else %}
+                    <a href="/admin/login/?next=/" class="btn"
+                        style="margin-top: 15px; padding: 8px 20px; font-size: 0.9rem;">Inicie Sesión</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if user.is_authenticated %}
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>{{ clientes_count }}</h3>
+                    <p>Clientes Registrados</p>
+                </div>
+                <div class="stat-item">
+                    <h3>{{ tiendas_count }}</h3>
+                    <p>Tiendas Activas</p>
+                </div>
+                <div class="stat-item">
+                    <h3>{{ compras_count }}</h3>
+                    <p>Compras Procesadas</p>
+                </div>
+                <div class="stat-item">
+                    <h3>{{ usuarios_autorizados_count }}</h3>
+                    <p>Usuarios Autorizados</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sistema de Administración de Ventas</h3>
+                    <p>Aplicación Django para gestión de ventas,<br>
+                        con acceso seguro, autenticación de usuarios<br>
+                        y funcionalidades CRUD completas.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Módulos</h3>
+                    <ul class="footer-links">
+                        <li><a href="/Clientes/">Gestión de Clientes</a></li>
+                        <li><a href="/Tiendas/">Gestión de Tiendas</a></li>
+                        <li><a href="/Compras/">Gestión de Compras</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Acceso</h3>
+                    <ul class="footer-links">
+                        <li><a href="#login-info">Credenciales</a></li>
+                        <li><a href="{% url 'custom_logout' %}">Cerrar Sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 — INF-133 | Sistema de Administración de Ventas (CRUD) con Acceso Restringido.
+            </div>
+        </div>
+    </footer>
+    {% else %}
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sistema de Administración de Ventas</h3>
+                    <p>Aplicación Django para gestión de ventas,<br>
+                        con acceso seguro, autenticación de usuarios<br>
+                        y funcionalidades CRUD completas.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Módulos</h3>
+                    <ul class="footer-links">
+                        <li><a href="/admin/login/?next=/">Gestión de Clientes</a></li>
+                        <li><a href="/admin/login/?next=/">Gestión de Tiendas</a></li>
+                        <li><a href="/admin/login/?next=/">Gestión de Compras</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Acceso</h3>
+                    <ul class="footer-links">
+                        <li><a href="/admin/login/?next=/">Iniciar Sesión</a></li>
+                        <li><a href="#login-info">Credenciales</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 — INF-133 | Sistema de Administración de Ventas (CRUD) con Acceso Restringido.
+            </div>
+        </div>
+    </footer>
+    {% endif %}
+    <!-- Notification -->
+    <div class="notification" id="welcomeNotification">
+        {% if user.is_authenticated %}
+        ¡Bienvenido de nuevo, {{ user.username }}!
+        {% else %}
+        ¡Bienvenido al Sistema de Administración de Ventas!
+        {% endif %}
+    </div>
+
+    <script>
+        // Mostrar notificación y reproducir sonido al cargar la página
+        document.addEventListener('DOMContentLoaded', function () {
+            // Mostrar notificación después de 1 segundo
+            setTimeout(function () {
+                const notification = document.getElementById('welcomeNotification');
+                notification.style.display = 'block';
+
+                // Ocultar notificación después de 5 segundos
+                setTimeout(function () {
+                    notification.style.display = 'none';
+                }, 5000);
+            }, 1000);
+
+            // Smooth scroll para enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

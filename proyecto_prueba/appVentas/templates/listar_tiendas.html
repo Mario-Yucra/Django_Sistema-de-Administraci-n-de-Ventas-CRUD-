@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .container {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        padding: 40px;
+        max-width: 1000px;
+        width: 100%;
+        border-top: 4px solid #2c3e50;
+        margin: 20px auto;
+    }
+
+    h1 {
+        color: #2c3e50;
+        margin-bottom: 30px;
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid #ecf0f1;
+        padding-bottom: 15px;
+        text-align: center;
+    }
+
+    .user-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 4px;
+        border-left: 4px solid #3498db;
+    }
+
+    .user-details {
+        color: #34495e;
+        font-size: 14px;
+    }
+
+    .role-tag {
+        padding: 6px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    .role-tag.admin {
+        background: #2c3e50;
+        color: white;
+    }
+
+    .role-tag.tecnico {
+        background: #7f8c8d;
+        color: white;
+    }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        margin-bottom: 30px;
+    }
+
+    .data-table th {
+        background: #34495e;
+        color: white;
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-size: 13px;
+    }
+
+    .data-table td {
+        padding: 15px;
+        border-bottom: 1px solid #ecf0f1;
+        color: #2c3e50;
+        font-size: 14px;
+    }
+
+    .data-table tr:hover {
+        background: #f8f9fa;
+    }
+
+    .actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 12px;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-edit {
+        background: #3498db;
+        color: white;
+    }
+
+    .btn-edit:hover {
+        background: #2980b9;
+        box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+    }
+
+    .btn-delete {
+        background: #e74c3c;
+        color: white;
+    }
+
+    .btn-delete:hover {
+        background: #c0392b;
+        box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 40px;
+        color: #7f8c8d;
+        background: white;
+        border-radius: 4px;
+        font-style: italic;
+        border: 1px solid #ecf0f1;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #ecf0f1;
+        justify-content: center;
+    }
+
+    .btn-primary {
+        background: #2c3e50;
+        color: white;
+        padding: 12px 25px;
+        font-size: 13px;
+    }
+
+    .btn-primary:hover {
+        background: #34495e;
+        box-shadow: 0 4px 12px rgba(44, 62, 80, 0.3);
+    }
+
+    .btn-secondary {
+        background: #95a5a6;
+        color: white;
+        padding: 12px 25px;
+        font-size: 13px;
+    }
+
+    .btn-secondary:hover {
+        background: #7f8c8d;
+        box-shadow: 0 4px 12px rgba(149, 165, 166, 0.3);
+    }
+</style>
+
+<div class="container">
+    {% if user.is_authenticated and user.username == 'tecnico01' or user.username == 'admin' %}
+
+    <h1>Listado de Tiendas</h1>
+
+    <div class="user-info">
+        <div class="user-details">
+            Usuario: <strong>{{ user.username }}</strong>
+        </div>
+        <span class="role-tag {% if user.username == 'admin' %}admin{% else %}tecnico{% endif %}">
+            {% if user.username == 'admin' %}Administrador{% else %}Técnico{% endif %}
+        </span>
+    </div>
+
+    {% if tiendas %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Dirección</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tienda in tiendas %}
+            <tr>
+                <td>{{ tienda.id_tienda }}</td>
+                <td>{{ tienda.nombre }}</td>
+                <td>{{ tienda.direccion }}</td>
+                <td class="actions">
+                    <a href="{% url 'actualizar_tienda' tienda.id_tienda %}" class="btn btn-edit">Modificar</a>
+                    {% if user.username == 'admin' %}
+                    <a href="{% url 'eliminar_tienda' tienda.id_tienda %}" class="btn btn-delete"
+                        onclick="return confirm('¿Eliminar la tienda {{ tienda.nombre }}?')">
+                        Eliminar
+                    </a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="no-data">No hay tiendas registradas</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="no-data">
+        No hay tiendas registradas en el sistema
+    </div>
+    {% endif %}
+
+    <div class="button-group">
+        {% if user.username == 'admin' %}
+        <a href="{% url 'crear_tienda' %}" class="btn btn-primary">Nueva Tienda</a>
+        {% endif %}
+        <a href="{% url 'pagina_inicial' %}" class="btn btn-secondary">Volver al Inicio</a>
+    </div>
+
+    {% else %}
+    <div class="no-data" style="text-align: center;">
+        <h2>Usted no tiene permiso para acceder a esta sección</h2>
+        <p>Los usuarios autorizados son: admin y tecnico01</p>
+        <a href="/admin/login/?next=/tiendas/" class="btn btn-primary">Iniciar Sesión</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
